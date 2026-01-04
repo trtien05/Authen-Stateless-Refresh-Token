@@ -1,0 +1,67 @@
+### Authentication API Testing
+### Base URL
+@baseUrl = http://localhost:3000
+@email = test@example.com
+@password = Test123456!
+
+###############################################
+# 1. Register New User
+###############################################
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+###############################################
+# 2. Login (Get Tokens)
+###############################################
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+###############################################
+# 3. Refresh Token
+###############################################
+# This will rotate your tokens
+POST {{baseUrl}}/auth/refresh
+
+###############################################
+# 4. Logout (Single Session)
+###############################################
+POST {{baseUrl}}/auth/logout
+
+###############################################
+# 5. Logout All Sessions (Protected)
+###############################################
+# Requires valid access_token
+POST {{baseUrl}}/auth/logout-all
+
+###############################################
+# Test Invalid Login
+###############################################
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "wrong@example.com",
+  "password": "wrongpassword"
+}
+
+###############################################
+# Test Expired/Invalid Refresh Token
+###############################################
+POST {{baseUrl}}/auth/refresh
+Cookie: refresh_token=invalid_token_here
+
+###############################################
+# Test Protected Route Without Token
+###############################################
+POST {{baseUrl}}/auth/logout-all
